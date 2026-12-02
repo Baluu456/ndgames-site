@@ -4332,8 +4332,8 @@ function initReveal(){
 // ── FIREBASE LOAD ────────────────────────────────────
 (function(){var azBtn=document.getElementById('fb-az');if(azBtn)azBtn.classList.add('active');})();
 updateWishCount();
-db.ref('games').on('value',function(snap){
-  games=snap.val()||{};
+function _applyGames(v){
+  games=v||{};
   renderGames();
   renderSaleBanner();
   renderGenres();
@@ -4341,7 +4341,11 @@ db.ref('games').on('value',function(snap){
   renderPreorderSection();
   updateCartCount();
   setTimeout(hideLoaderSoon,800);
-});
+}
+// Публичная витрина shop/ (без закупок и личных данных); если пуста/недоступна — старый путь games/
+var _shopOn=false;
+function _gamesFallback(){db.ref('games').once('value',function(g){if(!_shopOn)_applyGames(g.val());},function(){if(!_shopOn)_applyGames({});});}
+db.ref('shop').on('value',function(snap){var v=snap.val();if(v){_shopOn=true;_applyGames(v);}else if(!_shopOn){_gamesFallback();}},function(){_gamesFallback();});
 function hideLoaderSoon(){
   var loader=document.getElementById('loader');if(!loader)return;
   var wait=window.__nySantaStart?Math.max(0,window.__nySantaStart+(window.NY_SANTA_MS||3600)-Date.now()):0;
