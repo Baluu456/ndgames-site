@@ -4341,6 +4341,8 @@ function _applyGames(v){
   renderPreorderSection();
   updateCartCount();
   setTimeout(hideLoaderSoon,800);
+  // ссылка на конкретную игру: ndgames.ge/#game=<id>
+  try{var m=/^#game=([\w-]+)/.exec(location.hash||'');if(m&&!window.__gameDeepDone&&games[m[1]]){window.__gameDeepDone=true;var gg=games[m[1]];setTimeout(function(){openProduct(((gg.title||'').toLowerCase().trim())+'||'+(gg.platform||''));},900);}}catch(e){}
 }
 // Публичная витрина shop/ (без закупок и личных данных); если пуста/недоступна — старый путь games/
 var _shopOn=false;
