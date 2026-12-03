@@ -4797,16 +4797,18 @@ function plSrc(t,cb){
   if(_plCache[t.dataId]){cb(_plCache[t.dataId]);return;}
   db.ref('settings/musicData/'+t.dataId).once('value').then(function(s){var v=s.val();if(typeof v==='string'&&v){_plCache[t.dataId]=v;cb(v);}else cb(null);},function(){cb(null);});
 }
+// до 1 января (ноя–дек) — «наступающим», с 1 января — «С Новым годом»
+function nyUpcoming(){var m=new Date().getMonth();return m>=10;}
 var NY_I18N={
-  title:{ru:'С Новым годом!',ka:'გილოცავთ ახალ წელს!',en:'Happy New Year!'},
+  title:{get ru(){return nyUpcoming()?'С наступающим Новым годом!':'С Новым годом!';},get ka(){return nyUpcoming()?'გილოცავთ დამდეგ ახალ წელს!':'გილოცავთ ახალ წელს!';},get en(){return nyUpcoming()?'Happy New Year in advance!':'Happy New Year!';}},
   sub:{ru:'Команда ND Games поздравляет вас с праздником!',ka:'ND Games-ის გუნდი გილოცავთ დღესასწაულს!',en:'The ND Games team wishes you a magical holiday!'},
   play:{ru:'Включить музыку',ka:'მუსიკის ჩართვა',en:'Play music'},
   pause:{ru:'Пауза',ka:'პაუზა',en:'Pause'}
 };
 var NY_GREET={
-  ru:['С Новым годом! 🎄','Хо-хо-хо! ❄️','Пусть год будет игровым! 🎮'],
-  ka:['გილოცავთ ახალ წელს! 🎄','ჰო-ჰო-ჰო! ❄️','ბედნიერ ახალ წელს! 🎁'],
-  en:['Happy New Year! 🎄','Ho-ho-ho! ❄️','Have a great holiday! 🎁']
+  get ru(){return [nyUpcoming()?'С наступающим Новым годом! 🎄':'С Новым годом! 🎄','Хо-хо-хо! ❄️','Пусть год будет игровым! 🎮'];},
+  get ka(){return [nyUpcoming()?'გილოცავთ დამდეგ ახალ წელს! 🎄':'გილოცავთ ახალ წელს! 🎄','ჰო-ჰო-ჰო! ❄️','ბედნიერ ახალ წელს! 🎁'];},
+  get en(){return [nyUpcoming()?'Happy New Year in advance! 🎄':'Happy New Year! 🎄','Ho-ho-ho! ❄️','Have a great holiday! 🎁'];}
 };
 var NY_SNOWMAN_SVG='<svg viewBox="0 0 120 176" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="nyg" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bfe0f7"/></radialGradient></defs><ellipse cx="60" cy="168" rx="54" ry="7" fill="#dcefff" opacity=".85"/><circle cx="60" cy="134" r="33" fill="url(#nyg)"/><circle cx="60" cy="90" r="26" fill="url(#nyg)"/><circle cx="60" cy="53" r="20" fill="url(#nyg)"/><path d="M36 94 L10 80 M19 84 L13 72 M21 86 L9 88" stroke="#6b4a2b" stroke-width="3" stroke-linecap="round" fill="none"/><g class="ny-arm"><path d="M84 94 L112 72 M100 80 L108 66 M98 82 L114 82" stroke="#6b4a2b" stroke-width="3" stroke-linecap="round" fill="none"/></g><path d="M40 46 C40 25 80 25 80 46 Z" fill="#ff2e93"/><rect x="38" y="42" width="44" height="9" rx="4.5" fill="#00d4ff"/><circle cx="60" cy="24" r="6" fill="#fff"/><circle cx="53" cy="55" r="2.4" fill="#16192b"/><circle cx="67" cy="55" r="2.4" fill="#16192b"/><path d="M60 59 L81 63 L60 66 Z" fill="#ff8a1f"/><g fill="#16192b"><circle cx="50" cy="66" r="1.3"/><circle cx="54" cy="69" r="1.3"/><circle cx="60" cy="70" r="1.3"/><circle cx="66" cy="69" r="1.3"/><circle cx="70" cy="66" r="1.3"/></g><path d="M40 72 Q60 84 80 72 L82 80 Q60 92 38 80 Z" fill="#ff2e93"/><g stroke="#00d4ff" stroke-width="3.5"><path d="M47 77 L46 85"/><path d="M60 80 L60 88"/><path d="M73 77 L74 85"/></g><path d="M70 82 L79 108 L69 110 L64 87 Z" fill="#ff2e93"/><path d="M71 90 L77 89 M72 98 L78 97" stroke="#00d4ff" stroke-width="3"/><g fill="#16192b"><circle cx="60" cy="98" r="2.6"/><circle cx="60" cy="110" r="2.6"/><circle cx="60" cy="126" r="2.8"/><circle cx="60" cy="140" r="2.8"/></g></svg>';
 var NY={loadSeq:0,on:false,flag:null,raf:0,audio:null,order:[],idx:0,playing:false,muted:false,errStreak:0,snowResize:null,rt:0,bt:0,gesture:null};
