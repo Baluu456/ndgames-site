@@ -4754,6 +4754,7 @@ function wnBuildSnow(){
   ctx.fillStyle='#dff3ff';
   function tick(t){
     ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#dff3ff'; // ресайз canvas (адресная строка на телефоне) сбрасывал цвет в чёрный
     for(var i=0;i<flakes.length;i++){
       var f=flakes[i];
       f.y+=f.v*(f.r*0.35+0.6)*(reduced?0.5:1);
@@ -4888,6 +4889,7 @@ function nyBuildSnow(){
   ctx.fillStyle='#eaf6ff';
   function tick(t){
     ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#eaf6ff'; // ресайз canvas (адресная строка на телефоне) сбрасывал цвет в чёрный
     for(var i=0;i<flakes.length;i++){
       var f=flakes[i];
       f.y+=f.v*(f.r*0.35+0.6)*(reduced?0.5:1);
