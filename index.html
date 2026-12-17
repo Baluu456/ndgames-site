@@ -4225,7 +4225,7 @@ function submitOrderCore(){
     currentLoyalty.discountPct=newLevel.pct;
   }
   if(payMethod==='card'){
-    startCardPayment(id, payable);
+    startCardPayment(id, grandTotal);
     return;
   }
   finishOrderSuccess(orderData);
